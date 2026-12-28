@@ -6,11 +6,14 @@ MAX_CHARS = 160
 
 
 def main() -> None:
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "entry.txt"), encoding="utf-8") as f:
+    """Validate entry.txt beside this file and copy it to /output."""
+    repo_dir = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(repo_dir, "entry.txt"), encoding="utf-8") as f:
         line = f.read().strip()
-    if not line or "\n" in line:
-        raise ValueError("entry must be one non-empty line")
+    if not line:
+        raise ValueError("entry.txt is empty; expected one line")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line, found a line break")
     if len(line) > MAX_CHARS:
         raise ValueError(f"entry is {len(line)} chars, limit is {MAX_CHARS}")
     if line[-1] not in ".!?":
